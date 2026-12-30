@@ -10,7 +10,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https:" + "/" + "/alok-portfolio1.vercel.app"),
+  metadataBase: new URL(
+    "https:" + "/" + "/alok-portfolio1.vercel.app"
+  ),
 
   title: "Alok Chaubey | AI & Full Stack Developer",
 
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     title: "Alok Chaubey | AI & Full Stack Developer",
     description:
       "Explore Alok Chaubey's portfolio, AI experiments, full-stack projects, CampusFix, IoT and robotics work.",
-    url: "https://alok-portfolio1.vercel.app/",
+    url: "https:" + "/" + "/alok-portfolio1.vercel.app/",
     siteName: "Alok Chaubey",
     type: "website",
     images: [
@@ -66,7 +68,10 @@ export default function Layout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -81,3 +86,4 @@ export default function Layout({
     </html>
   );
 }
+
