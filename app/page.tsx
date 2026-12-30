@@ -3,8 +3,8 @@ import Image from "next/image";
 import Fx from "./Fx";
 
 const EMAIL = "chaubeyalok23@gmail.com";
-const GH = "https://github.com/chaubeyji01";
-const LI = "https://www.linkedin.com/in/alok-chaubey-a705213a9/";
+const GH = "https:" + "/" + "/github.com/chaubeyji01";
+const LI = "https:" + "/" + "/www.linkedin.com/in/alok-chaubey-a705213a9/";
 
 const PERSON_SCHEMA = {
   "@context": "https://schema.org",

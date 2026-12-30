@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "lenis/dist/lenis.css";
@@ -9,21 +10,51 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Alok Chaubey — Aspiring AI Engineer & Creative Developer",
+  metadataBase: new URL("https:" + "/" + "/alok-portfolio1.vercel.app"),
+
+  title: "Alok Chaubey | AI & Full Stack Developer",
+
   description:
-    "Portfolio of Alok Chaubey, B.Tech CSE student at Invertis University exploring AI, web development, IoT, and robotics.",
+    "Alok Chaubey is a Computer Science student at Invertis University and aspiring AI & Full Stack Developer. Explore his portfolio, projects, technical skills, GitHub and professional journey.",
+
+  alternates: {
+    canonical: "/",
+  },
 
   verification: {
     google: "1t0GcLS_X9EDcFq7AhSmCV7-e1hmOllDMeukOXOrSvg",
   },
 
-  icons: { icon: "data:," },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 
   openGraph: {
-    title: "Alok Chaubey — Aspiring AI Engineer & Creative Developer",
+    title: "Alok Chaubey | AI & Full Stack Developer",
     description:
-      "B.Tech CSE student at Invertis University building web apps, AI experiments, IoT prototypes, and robotics projects.",
+      "Explore Alok Chaubey's portfolio, AI experiments, full-stack projects, CampusFix, IoT and robotics work.",
+    url: "https://alok-portfolio1.vercel.app/",
+    siteName: "Alok Chaubey",
     type: "website",
+    images: [
+      {
+        url: "/images/alok.png",
+        alt: "Alok Chaubey - AI and Full Stack Developer",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Alok Chaubey | AI & Full Stack Developer",
+    description:
+      "Computer Science student building modern web applications, AI-powered solutions and innovative projects.",
+    images: ["/images/alok.png"],
   },
 };
 
