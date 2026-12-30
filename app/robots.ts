@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://alok-portfolio1.vercel.app/sitemap.xml",
-    host: "https://alok-portfolio1.vercel.app",
+    sitemap: "https:" + "/" + "/alok-portfolio1.vercel.app/sitemap.xml",
+    host: "https:" + "/" + "/alok-portfolio1.vercel.app",
   };
 }
