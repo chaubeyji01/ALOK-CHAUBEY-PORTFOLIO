@@ -1,9 +1,38 @@
+
 import Image from "next/image";
 import Fx from "./Fx";
 
 const EMAIL = "chaubeyalok23@gmail.com";
 const GH = "https://github.com/chaubeyji01";
-const LI = "https://www.linkedin.com/in/alok-chaubey-a705213a9/";
+const LI = "https://www.linkedin.com/in/alok-chaubey-ai-developer";
+
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://alok-portfolio1.vercel.app/#alok-chaubey",
+  name: "Alok Chaubey",
+  url: "https://alok-portfolio1.vercel.app/",
+  image: "https://alok-portfolio1.vercel.app/images/alok.png",
+  jobTitle: "Aspiring AI & Full Stack Developer",
+  description:
+    "Alok Chaubey is a Computer Science student at Invertis University, Bareilly, exploring artificial intelligence, full-stack development, IoT and robotics.",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Invertis University",
+  },
+  sameAs: [GH, LI],
+  knowsAbout: [
+    "Artificial Intelligence",
+    "Full Stack Development",
+    "Web Development",
+    "JavaScript",
+    "Python",
+    "Java",
+    "Next.js",
+    "IoT",
+    "Robotics",
+  ],
+};
 
 type Project = {
   number: string;
@@ -125,6 +154,7 @@ const MARQUEE_ROW_1 = [
   PROJECTS[3],
   PROJECTS[4],
 ];
+
 const MARQUEE_ROW_2 = [
   PROJECTS[3],
   PROJECTS[4],
@@ -135,6 +165,7 @@ const MARQUEE_ROW_2 = [
 
 function MarqueeTiles({ items }: { items: Project[] }) {
   const repeated = [...items, ...items, ...items];
+
   return (
     <>
       {repeated.map((item, idx) => (
@@ -168,14 +199,20 @@ function MarqueeTiles({ items }: { items: Project[] }) {
 function RevealText({ text }: { text: string }) {
   const words = text.split(" ");
   let charIndex = 0;
+
   return (
     <>
       {words.map((word, wIdx) => (
         <span className="word-wrap" key={wIdx}>
           {word.split("").map((char, cIdx) => {
             const idx = charIndex++;
+
             return (
-              <span className="char" key={`${wIdx}-${cIdx}`} data-index={idx}>
+              <span
+                className="char"
+                key={`${wIdx}-${cIdx}`}
+                data-index={idx}
+              >
                 <span className="char-placeholder" aria-hidden="true">
                   {char}
                 </span>
@@ -193,13 +230,25 @@ function RevealText({ text }: { text: string }) {
 export default function Home() {
   return (
     <main className="page-root">
+      {/* Google Person Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(PERSON_SCHEMA),
+        }}
+      />
+
       <Fx />
       <div className="ambient-bg" aria-hidden="true" />
 
       {/* ===== HERO SECTION ===== */}
       <section className="hero" id="top">
         <div className="hero-inner">
-          <div className="fade-in" style={{ "--fade-y": "-20px" } as React.CSSProperties} data-delay="0">
+          <div
+            className="fade-in"
+            style={{ "--fade-y": "-20px" } as React.CSSProperties}
+            data-delay="0"
+          >
             <nav className="navbar">
               <a href="#about">About</a>
               <a href="#skills">Skills</a>
@@ -217,10 +266,13 @@ export default function Home() {
           </div>
 
           <div className="hero-center">
-            <div className="hero-tagline-col fade-in" style={{ "--fade-y": "20px" } as React.CSSProperties} data-delay="320">
+            <div
+              className="hero-tagline-col fade-in"
+              style={{ "--fade-y": "20px" } as React.CSSProperties}
+              data-delay="320"
+            >
               <p className="hero-tagline">
-                B.Tech CSE student crafting AI, web development &amp; IoT
-                projects
+                B.Tech CSE student crafting AI, web development & IoT projects
               </p>
             </div>
 
@@ -244,7 +296,11 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-cta-col fade-in" style={{ "--fade-y": "20px" } as React.CSSProperties} data-delay="440">
+            <div
+              className="hero-cta-col fade-in"
+              style={{ "--fade-y": "20px" } as React.CSSProperties}
+              data-delay="440"
+            >
               <a
                 href="/resume/Alok-Chaubey-Resume.pdf"
                 className="contact-btn"
@@ -259,7 +315,11 @@ export default function Home() {
       </section>
 
       {/* ===== MARQUEE SECTION ===== */}
-      <section className="marquee-section" id="marqueeSection" aria-label="Project gallery">
+      <section
+        className="marquee-section"
+        id="marqueeSection"
+        aria-label="Project gallery"
+      >
         <div className="marquee-rows">
           <div className="marquee-clip">
             <div className="marquee-row" id="marqueeRow1">
@@ -278,34 +338,45 @@ export default function Home() {
       <section className="about-section" id="about">
         <div
           className="about-decor top-left fade-in"
-          style={{ "--fade-x": "-60px", "--fade-y": "0px" } as React.CSSProperties}
+          style={
+            { "--fade-x": "-60px", "--fade-y": "0px" } as React.CSSProperties
+          }
           data-delay="100"
           aria-hidden="true"
         >
           <span>{"</>"}</span>
           <small>WEB DEV</small>
         </div>
+
         <div
           className="about-decor bottom-left fade-in"
-          style={{ "--fade-x": "-60px", "--fade-y": "0px" } as React.CSSProperties}
+          style={
+            { "--fade-x": "-60px", "--fade-y": "0px" } as React.CSSProperties
+          }
           data-delay="220"
           aria-hidden="true"
         >
           <span>AI</span>
           <small>ML BASICS</small>
         </div>
+
         <div
           className="about-decor top-right fade-in"
-          style={{ "--fade-x": "60px", "--fade-y": "0px" } as React.CSSProperties}
+          style={
+            { "--fade-x": "60px", "--fade-y": "0px" } as React.CSSProperties
+          }
           data-delay="150"
           aria-hidden="true"
         >
           <span>ESP32</span>
           <small>IOT LAB</small>
         </div>
+
         <div
           className="about-decor bottom-right fade-in"
-          style={{ "--fade-x": "60px", "--fade-y": "0px" } as React.CSSProperties}
+          style={
+            { "--fade-x": "60px", "--fade-y": "0px" } as React.CSSProperties
+          }
           data-delay="280"
           aria-hidden="true"
         >
@@ -322,10 +393,12 @@ export default function Home() {
             >
               <h2 className="about-heading hero-heading">About me</h2>
             </div>
+
             <p className="about-text" id="animatedText" aria-label={ABOUT_TEXT}>
               <RevealText text={ABOUT_TEXT} />
             </p>
           </div>
+
           <div
             className="fade-in"
             style={{ "--fade-y": "20px" } as React.CSSProperties}
@@ -341,13 +414,9 @@ export default function Home() {
       {/* ===== SKILLS SECTION ===== */}
       <section className="services-section" id="skills">
         <div className="services-bg" aria-hidden="true">
-          <Image
-            src="/images/skills-bg.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-          />
+          <Image src="/images/skills-bg.jpg" alt="" fill sizes="100vw" />
         </div>
+
         <div
           className="services-heading-wrap fade-in"
           style={{ "--fade-y": "40px" } as React.CSSProperties}
@@ -355,6 +424,7 @@ export default function Home() {
         >
           <h2 className="services-heading">Skills</h2>
         </div>
+
         <div className="services-list">
           {SKILLS.map((skill, i) => (
             <div
@@ -376,7 +446,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== PROJECTS SECTION (Sticky stacked scaling cards) ===== */}
+      {/* ===== PROJECTS SECTION ===== */}
       <section className="projects-section" id="projects">
         <div className="projects-heading-wrap">
           <div
@@ -398,14 +468,19 @@ export default function Home() {
               >
                 <div className="project-card-header">
                   <div className="project-card-meta">
-                    <span className="project-card-number">{project.number}</span>
+                    <span className="project-card-number">
+                      {project.number}
+                    </span>
                     <div className="project-card-info">
                       <span className="project-card-category">
                         {project.category}
                       </span>
-                      <span className="project-card-name">{project.name}</span>
+                      <span className="project-card-name">
+                        {project.name}
+                      </span>
                     </div>
                   </div>
+
                   {project.url ? (
                     <a
                       href={project.url}
@@ -431,6 +506,7 @@ export default function Home() {
                       ))}
                     </ul>
                   </div>
+
                   <div className="project-card-col2">
                     <div className={`project-media ${project.fit}`}>
                       {project.fit === "contain" && (
@@ -462,6 +538,7 @@ export default function Home() {
       {/* ===== JOURNEY & CONTACT SECTION ===== */}
       <section className="contact-section" id="contact">
         <div className="contact-glow" aria-hidden="true" />
+
         <div className="contact-inner">
           <div
             className="fade-in"
