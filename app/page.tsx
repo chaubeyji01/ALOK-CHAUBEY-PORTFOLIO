@@ -15,12 +15,21 @@ const PERSON_SCHEMA = {
   image: "https://alok-portfolio1.vercel.app/images/alok.png",
   jobTitle: "Aspiring AI & Full Stack Developer",
   description:
-    "Alok Chaubey is a Computer Science student at Invertis University, Bareilly, exploring artificial intelligence, full-stack development, IoT and robotics.",
+    "Alok Chaubey is a B.Tech Computer Science student at Invertis University, Bareilly, Uttar Pradesh. He is exploring Artificial Intelligence, Full Stack Development, Web Development, IoT and Robotics through practical projects.",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "Invertis University",
   },
-  sameAs: [GH, LI],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bareilly",
+    addressRegion: "Uttar Pradesh",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    GH,
+    LI,
+  ],
   knowsAbout: [
     "Artificial Intelligence",
     "Full Stack Development",
