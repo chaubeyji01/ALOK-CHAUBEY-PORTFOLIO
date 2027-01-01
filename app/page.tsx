@@ -205,37 +205,6 @@ function MarqueeTiles({ items }: { items: Project[] }) {
   );
 }
 
-function RevealText({ text }: { text: string }) {
-  const words = text.split(" ");
-  let charIndex = 0;
-
-  return (
-    <>
-      {words.map((word, wIdx) => (
-        <span className="word-wrap" key={wIdx}>
-          {word.split("").map((char, cIdx) => {
-            const idx = charIndex++;
-
-            return (
-              <span
-                className="char"
-                key={`${wIdx}-${cIdx}`}
-                data-index={idx}
-              >
-                <span className="char-placeholder" aria-hidden="true">
-                  {char}
-                </span>
-                <span className="char-visible">{char}</span>
-              </span>
-            );
-          })}
-          {wIdx < words.length - 1 ? "\u00A0" : ""}
-        </span>
-      ))}
-    </>
-  );
-}
-
 export default function Home() {
   return (
     <main className="page-root">
@@ -404,8 +373,8 @@ export default function Home() {
               <h2 className="about-heading hero-heading">About me</h2>
             </div>
 
-            <p className="about-text" id="animatedText" aria-label={ABOUT_TEXT}>
-              <RevealText text={ABOUT_TEXT} />
+            <p className="about-text" id="animatedText">
+              {ABOUT_TEXT}
             </p>
           </div>
 

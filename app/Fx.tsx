@@ -48,10 +48,31 @@ export default function Fx() {
     const marqueeSection = document.getElementById("marqueeSection");
     const row1El = document.getElementById("marqueeRow1");
     const row2El = document.getElementById("marqueeRow2");
+    // Progressively wrap #animatedText into single-copy spans (zero duplicate text in DOM or SSR HTML)
     const textContainer = document.getElementById("animatedText");
-    const charEls = textContainer
-      ? Array.from(textContainer.querySelectorAll<HTMLElement>(".char-visible"))
-      : [];
+    const originalAboutText = textContainer?.textContent ?? "";
+    const charEls: HTMLElement[] = [];
+    if (textContainer && originalAboutText) {
+      const frag = document.createDocumentFragment();
+      const words = originalAboutText.trim().split(/\s+/);
+      words.forEach((word, wIdx) => {
+        const wordWrap = document.createElement("span");
+        wordWrap.className = "word-wrap";
+        for (const ch of word) {
+          const span = document.createElement("span");
+          span.className = "char-visible";
+          span.textContent = ch;
+          wordWrap.appendChild(span);
+          charEls.push(span);
+        }
+        frag.appendChild(wordWrap);
+        if (wIdx < words.length - 1) {
+          frag.appendChild(document.createTextNode(" "));
+        }
+      });
+      textContainer.textContent = "";
+      textContainer.appendChild(frag);
+    }
     const projectsStack = document.getElementById("projectCards");
     const cardEls = Array.from(document.querySelectorAll<HTMLElement>(".project-card"));
 
@@ -169,6 +190,9 @@ export default function Fx() {
       if (finePointer) {
         window.removeEventListener("pointermove", onMove);
         document.removeEventListener("pointerleave", onLeave);
+      }
+      if (textContainer && originalAboutText) {
+        textContainer.textContent = originalAboutText;
       }
       lenis.destroy();
     };
