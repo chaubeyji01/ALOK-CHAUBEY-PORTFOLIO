@@ -271,7 +271,8 @@ export default function Home() {
             style={{ "--fade-y": "40px" } as React.CSSProperties}
             data-delay="120"
           >
-            <h1 className="hero-title hero-heading">Hi, I’m Alok</h1>
+            <h1 className="hero-title hero-heading">Hi, I’m Alok Chaubey</h1>
+
           </div>
 
           <div className="hero-center">
